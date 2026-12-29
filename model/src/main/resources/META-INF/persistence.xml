@@ -12,6 +12,8 @@
       <!-- Properties for Hibernate -->
       <property name="hibernate.hbm2ddl.auto" value="validate" />
       <property name="hibernate.show_sql" value="false" />
+      <!-- Load related rows 100 at a time, not with a query for each row of a list -->
+      <property name="hibernate.default_batch_fetch_size" value="100" />
     </properties>
   </persistence-unit>
 

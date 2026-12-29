@@ -263,12 +263,7 @@ public class App {
         CriteriaQuery<TournamentEntity> cq = em.getCriteriaBuilder().createQuery(TournamentEntity.class);
         CriteriaQuery<TournamentEntity> all = cq.select(cq.from(TournamentEntity.class));
         TypedQuery<TournamentEntity> allQuery = em.createQuery(all);
-        List<TournamentEntity> res = allQuery.getResultList();
-
-        for (TournamentEntity t : res)
-            t.getFixtures().size();
-
-        return res;
+        return allQuery.getResultList();
     }
 
     public void loadInitialData() {
