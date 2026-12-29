@@ -18,7 +18,7 @@ batch
 module add \
   --name=org.postgres \
   --resources=/tmp/postgresql-jdbc.jar \
-  --dependencies=javax.api,javax.transaction.api
+  --dependencies=java.sql,java.management,java.naming,jakarta.transaction.api
 
 # Register postgres JDBC-driver:
 /subsystem=datasources/jdbc-driver=postgres:add(driver-name="postgres",driver-module-name="org.postgres",driver-class-name=org.postgresql.Driver)

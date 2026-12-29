@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Gambol is an ice hockey fixture calendar and game sheet store: a Java 11 / Java EE 8 (`javax.*`, not `jakarta.*`) WAR on WildFly 25 with PostgreSQL. It serves a REST API, iCal feeds and a small JSF calendar UI (in Danish). The README and `.s2i/` are leftovers from OpenShift hosting.
+Gambol is an ice hockey fixture calendar and game sheet store: a Java 21 / Jakarta EE 11 WAR on WildFly 42 (Hibernate 7) with PostgreSQL. It serves a REST API, iCal feeds and a small JSF calendar UI (in Danish). The README and `.s2i/` are leftovers from OpenShift hosting.
 
 ## Commands
+
+Needs JDK 21 (`sdk env` picks it up from `.sdkmanrc`).
 
 ```sh
 mvn clean install -DskipTests          # full build -> frontend/target/gambol.war
@@ -15,7 +17,7 @@ mvn test -pl xml -Dtest=GamesheetParserTest#parseGame25977   # single test
 mvn package -pl frontend -am           # one module plus the modules it depends on
 ```
 
-- `model/.../ClubEntityIT` (Arquillian, embedded GlassFish/Derby) is not run by `mvn verify`: failsafe is configured, but no goals are bound to it.
+- `model/.../ClubEntityIT` (Arquillian, embedded GlassFish/Derby) is not run by `mvn verify`: failsafe is configured, but no goals are bound to it. Its container is still GlassFish 5 (`javax.*`), so it can't run until that is upgraded.
 - `frontend/push-image.sh <new-tag>` builds everything and **pushes the image to the repository named in `GAMBOL_IMAGE`**. It refuses to reuse an existing tag, and it does not deploy.
 - `frontend` overlays the `gambol-frontend-base` WAR (CSS, icons, scripts), fetched from the `osandum/mvn-repo` GitHub repository. Its source is not in this repo. Files in `frontend/src/main/webapp` win over the overlay; the overlay's `index.html` is excluded so that `index.jsp` is used.
 
@@ -55,6 +57,7 @@ Import rules:
 ## Database
 
 - Hibernate runs with `hbm2ddl.auto=validate`, and the repo contains no DDL or migrations (the Flyway plugin is configured but has no scripts). An entity mapping change needs a matching manual schema change, or deployment fails.
+- All entities share the sequence `hibernate_sequence` in steps of 1, through the generator `gambol_id` declared on `ClubEntity`. New entities need `@GeneratedValue(generator = "gambol_id")`; Hibernate's default is a sequence per table.
 - Name search needs the PostgreSQL `unaccent` extension.
 - `App.loadInitialData` seeds from `initial-data.yml` at startup if there are no seasons.
 - The `GambolDS` datasource is created at image build time by `frontend/patches/wildfly-conf.cli` and configured with the `POSTGRES_*` environment variables in the Dockerfile.
@@ -65,5 +68,6 @@ Hosts, registry and rollout steps are in `AGENTS.local.md` (gitignored, only on 
 
 ## Pitfalls
 
+- In criteria queries, collect predicates in a `List<Predicate>` and pass them to `where(...)`. Don't add to `Predicate.getExpressions()`: JPA doesn't promise that changes to that list have any effect.
 - Resources with `@PathParam` fields must be `@RequestScoped`, not `@Stateless`: pooled instances keep values from earlier requests.
 - Entities returned from `App` can be detached outside a transaction. Reload before touching lazy collections, as `FixtureResource.getGamesheet` does.

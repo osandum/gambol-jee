@@ -1,4 +1,4 @@
-FROM docker.io/jboss/wildfly:25.0.0.Final
+FROM quay.io/wildfly/wildfly:42.0.1.Final-jdk21
 
 ADD ./patches/ ./target/patches/ /tmp/
 

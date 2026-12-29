@@ -39,7 +39,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-    <maven.compiler.release>11</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <maven.min.version>3.9.0</maven.min.version>
 
     <version.junit>4.13.1</version.junit>
@@ -63,6 +63,14 @@
         <version>1.6.0.Final</version>
         <scope>import</scope>
         <type>pom</type>
+      </dependency>
+
+      <!-- not in jakarta.jakartaee-api since EE 11, but WildFly provides it -->
+      <dependency>
+        <groupId>jakarta.xml.bind</groupId>
+        <artifactId>jakarta.xml.bind-api</artifactId>
+        <version>4.0.5</version>
+        <scope>provided</scope>
       </dependency>
 
       <dependency>

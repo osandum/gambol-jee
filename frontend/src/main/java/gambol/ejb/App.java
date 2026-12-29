@@ -54,22 +54,22 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import javax.ejb.Stateless;
-import javax.inject.Named;
-import javax.persistence.EntityManager;
-import javax.persistence.NoResultException;
-import javax.persistence.PersistenceContext;
-import javax.persistence.Tuple;
-import javax.persistence.TypedQuery;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Expression;
-import javax.persistence.criteria.Join;
-import javax.persistence.criteria.JoinType;
-import javax.persistence.criteria.Path;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Subquery;
+import jakarta.ejb.Stateless;
+import jakarta.inject.Named;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Tuple;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Expression;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -570,8 +570,7 @@ public class App {
 
         Expression<String> _firstName = b.upper(b.function("unaccent", String.class, _person.get(PersonEntity_.firstNames)));
         Expression<String> _lastName = b.upper(b.function("unaccent", String.class, _person.get(PersonEntity_.lastName)));
-        Predicate a = b.conjunction();
-        List<Expression<Boolean>> wheres = a.getExpressions();
+        List<Predicate> wheres = new LinkedList<>();
 
         int s = 0;
         if (param.getName() != null) {
@@ -587,7 +586,7 @@ public class App {
         if (s < 3)
             throw new IllegalArgumentException("query at least three characters");
 
-        tq.where(a);
+        tq.where(wheres.toArray(new Predicate[0]));
       //tq.orderBy(b.asc(_lastName), b.asc(_firstName));
 
         List<Tuple> res = em.createQuery(tq).setMaxResults(1001).getResultList();
@@ -639,8 +638,7 @@ public class App {
 
         Expression<String> _firstName = b.upper(b.function("unaccent", String.class, person.get(PersonEntity_.firstNames)));
         Expression<String> _lastName = b.upper(b.function("unaccent", String.class, person.get(PersonEntity_.lastName)));
-        Predicate a = b.conjunction();
-        List<Expression<Boolean>> wheres = a.getExpressions();
+        List<Predicate> wheres = new LinkedList<>();
 
         int s = 0;
         if (param.getName() != null) {
@@ -656,7 +654,7 @@ public class App {
         if (s < 3)
             throw new IllegalArgumentException("query at least three characters");
 
-        q.where(a);
+        q.where(wheres.toArray(new Predicate[0]));
         q.orderBy(b.asc(_lastName), b.asc(_firstName));
         List<FixturePlayerEntity> res =
                 em.createQuery(q).setMaxResults(101).getResultList();
@@ -679,8 +677,7 @@ public class App {
         Expression<String> _firstName = b.upper(b.function("unaccent", String.class, people.get(PersonEntity_.firstNames)));
         Expression<String> _lastName = b.upper(b.function("unaccent", String.class, people.get(PersonEntity_.lastName)));
 
-        Predicate a = b.conjunction();
-        List<Expression<Boolean>> wheres = a.getExpressions();
+        List<Predicate> wheres = new LinkedList<>();
 
         int s = 0;
         if (param.getName() != null) {
@@ -696,7 +693,7 @@ public class App {
         if (s < 3)
             throw new IllegalArgumentException("query at least three characters");
 
-        q.where(a);
+        q.where(wheres.toArray(new Predicate[0]));
         q.orderBy(b.asc(_lastName), b.asc(_firstName));
         List<PersonEntity> res =
                 em.createQuery(q).setMaxResults(101).getResultList();
@@ -764,8 +761,7 @@ public class App {
         Root<FixtureEntity> fixtures = q.from(FixtureEntity.class);
         Join<FixtureEntity, TournamentEntity> tournament = fixtures.join(FixtureEntity_.tournament);
 
-        Predicate a = builder.conjunction();
-        List<Expression<Boolean>> wheres = a.getExpressions();
+        List<Predicate> wheres = new LinkedList<>();
 
         wheres.add(builder.equal(fixtures.get(FixtureEntity_.status), ScheduleStatus.CONFIRMED));
 
@@ -783,17 +779,17 @@ public class App {
         }
         if (!param.seriesId.isEmpty()) {
             Path<String> seriesSlug = tournament.join(TournamentEntity_.series).get(SeriesEntity_.slug);
-            Predicate b = builder.disjunction();
+            List<Predicate> any = new LinkedList<>();
             for (String ss : param.seriesId)
-                b.getExpressions().add(builder.like(seriesSlug, ss + "%"));
-            wheres.add(b);
+                any.add(builder.like(seriesSlug, ss + "%"));
+            wheres.add(builder.or(any.toArray(new Predicate[0])));
         }
         if (!param.tournamentRef.isEmpty()) {
             Path<String> tournamentSlug = tournament.get(TournamentEntity_.slug);
-            Predicate b = builder.disjunction();
+            List<Predicate> any = new LinkedList<>();
             for (String ts : param.tournamentRef)
-                b.getExpressions().add(builder.like(tournamentSlug, ts + "%"));
-            wheres.add(b);
+                any.add(builder.like(tournamentSlug, ts + "%"));
+            wheres.add(builder.or(any.toArray(new Predicate[0])));
         }
         if (param.sourcePrefix != null) {
             Path<String> sourceRef = tournament.get(TournamentEntity_.sourceRef);
@@ -874,7 +870,7 @@ public class App {
                 }
             }
         }
-        q.where(a);
+        q.where(wheres.toArray(new Predicate[0]));
 
         q.orderBy(reverse ?  builder.desc(fixtures.get(FixtureEntity_.startTime)) : builder.asc(fixtures.get(FixtureEntity_.startTime)),
                   builder.asc(fixtures.get(FixtureEntity_.tournament).get(TournamentEntity_.slug)),
@@ -1165,12 +1161,12 @@ public class App {
         }
     }
 
-    private void xx(Predicate w, Path<String> path, String text) {
+    private void xx(List<Predicate> w, Path<String> path, String text) {
         CriteriaBuilder builder = em.getCriteriaBuilder();
         if (text == null)
-            w.getExpressions().add(builder.isNull(path));
+            w.add(builder.isNull(path));
         else
-            w.getExpressions().add(builder.equal(builder.upper(path), text.toUpperCase()));
+            w.add(builder.equal(builder.upper(path), text.toUpperCase()));
 
     }
 
@@ -1180,10 +1176,10 @@ public class App {
         Root<PersonEntity> root = query.from(PersonEntity.class);
         query.select(root);
 
-        Predicate w = builder.conjunction();
+        List<Predicate> w = new LinkedList<>();
         xx(w, root.get(PersonEntity_.lastName), p.getLastName());
         xx(w, root.get(PersonEntity_.firstNames), p.getFirstNames());
-        query.where(w);
+        query.where(w.toArray(new Predicate[0]));
         return em.createQuery(query).setMaxResults(1).getSingleResult();
     }
 

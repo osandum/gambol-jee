@@ -8,13 +8,14 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import javax.persistence.CollectionTable;
-import javax.persistence.Column;
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.validation.constraints.Size;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.validation.constraints.Size;
 
 /**
  * @author osa
@@ -24,7 +25,10 @@ public class ClubEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue
+    // Shared by all entities: ids have always come from this one sequence, in steps of 1.
+    // By default, Hibernate 6+ wants a sequence per table, in steps of 50.
+    @SequenceGenerator(name = "gambol_id", sequenceName = "hibernate_sequence", allocationSize = 1)
+    @GeneratedValue(generator = "gambol_id")
     private Long id;
 
     @Size(min = 1, max = 16)
