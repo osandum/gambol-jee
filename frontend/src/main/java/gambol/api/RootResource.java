@@ -7,6 +7,7 @@ import gambol.model.ClubEntity;
 import gambol.model.FixtureEntity;
 import gambol.model.PersonEntity;
 import gambol.model.SeasonEntity;
+import gambol.source.BoksLink;
 import gambol.source.FixtureSource;
 import gambol.util.DateParam;
 import gambol.xml.Club;
@@ -17,6 +18,7 @@ import gambol.xml.Series;
 import gambol.xml.Tournament;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.URI;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
@@ -257,7 +259,8 @@ public class RootResource {
             e.setAwayScore(f.getAwaySide().getScore());
             e.setSeries(f.getTournament().getSeries().getName());
             e.setNote(StringUtils.trimToNull(f.getTitleAnnotation()));
-            e.setUrl(FixtureSource.forSourceRef(srcRef).getGamesheetUrl());
+            URI boks = BoksLink.forFixture(f);
+            e.setUrl(boks != null ? boks : FixtureSource.forSourceRef(srcRef).getGamesheetUrl());
 
             res.add(e);
         }
