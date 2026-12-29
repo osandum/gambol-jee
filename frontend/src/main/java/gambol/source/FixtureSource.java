@@ -22,7 +22,7 @@ public abstract class FixtureSource {
       if (fixtureNumber.matches("\\d+"))
         return new FixtureSource() {
           public URI getGamesheetUrl() {
-            return URI.create("http://www.hockeyligaen.dk/gamesheet2.aspx?GameId=" + fixtureNumber);
+            return URI.create("https://stats.sportsadmin.dk/gamesheet2.aspx?GameId=" + fixtureNumber);
           }
           public URI getLiveMinutesUrl() {
             return URI.create("http://www.hockeyligaen.dk/livedetails.aspx?GameId=" + fixtureNumber);
