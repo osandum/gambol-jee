@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<timeline xmlns="http://sandum.net/namespaces/gambol" source-ref="DIU:2318:76478">
+  <entry type="COMMENT">
+    <time>00:00</time>
+    <text>Vi er klar til dagens kamp</text>
+  </entry>
+  <entry type="GOALKEEPER" side="home" number="45">
+    <time>00:00</time>
+  </entry>
+  <entry type="PERIOD-START" round="1">
+    <time>00:02</time>
+  </entry>
+  <entry type="SHOT" side="away" number="8">
+    <time>06:29</time>
+  </entry>
+  <entry type="GWS-SAVE" side="away" number="12" goalkeeper="45" round="6">
+    <time>65:00</time>
+  </entry>
+</timeline>

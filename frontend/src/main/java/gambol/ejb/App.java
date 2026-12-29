@@ -25,6 +25,7 @@ import gambol.model.TeamEntity_;
 import gambol.model.GameTime;
 import gambol.model.ModelUtil;
 import gambol.model.PenaltyEventEntity_;
+import gambol.model.TimelineEntryEntity;
 import gambol.xml.Event;
 import gambol.xml.Fixture;
 import gambol.xml.FixtureEvents;
@@ -40,6 +41,8 @@ import gambol.xml.Roster;
 import gambol.xml.ScheduleStatus;
 import gambol.xml.Side;
 import gambol.xml.TeamDef;
+import gambol.xml.Timeline;
+import gambol.xml.TimelineEntry;
 import gambol.xml.Tournament;
 import java.io.InputStream;
 import java.sql.Timestamp;
@@ -371,6 +374,7 @@ public class App {
             // this all *should* be achievable with cascade = ALL and
             // orphanRemoval = true in some combination, but I didn't manage
             // to get it working, so here we go handheld:
+            removeTimeline(f);
             for (FixtureEventEntity fe : f.getEvents())
                 em.remove(fe);
             for (FixturePlayerEntity fp : f.getHomeSide().getPlayers())
@@ -860,6 +864,41 @@ public class App {
         f.setSheet(GamesheetStatus.READY);
 
         return f;
+    }
+
+    /**
+     * Replace the timeline of a game. Never changes its score, events or players.
+     */
+    public FixtureEntity putTimeline(Timeline tl) {
+        FixtureEntity f = findFixtureBySourceRef(tl.getSourceRef());
+        removeTimeline(f);
+
+        int seq = 0;
+        for (TimelineEntry e : tl.getEntries()) {
+            if (e.getType() == null)
+                throw new IllegalArgumentException(tl.getSourceRef() + ": unknown type of timeline entry at " + e.getTime());
+
+            TimelineEntryEntity te = new TimelineEntryEntity();
+            te.setFixture(f);
+            te.setSeq(++seq);
+            te.setType(e.getType());
+            te.setGameTimeSecond(GameTime.parse(e.getTime()));
+            te.setSide(e.getSide());
+            te.setJerseyNumber(e.getNumber());
+            te.setGoalkeeperNumber(e.getGoalkeeper());
+            te.setRound(e.getRound());
+            te.setText(StringUtils.left(e.getText(), 1000));
+            em.persist(te);
+        }
+        LOG.info("{}: timeline with {} entries", f.getSourceRef(), seq);
+
+        return f;
+    }
+
+    private void removeTimeline(FixtureEntity f) {
+        em.createQuery("delete from timeline_entry where fixture = :fixture")
+                .setParameter("fixture", f)
+                .executeUpdate();
     }
 
     private void updateFixtureEvents(FixtureEntity f, FixtureEvents events) {

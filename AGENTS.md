@@ -40,6 +40,7 @@ Data comes from the separate **diu** repo (`~/diu`, i.e. `../../diu`), a shell/X
 |---|---|---|
 | `bin/post-schedule.sh`, `bin/upload-tournament.sh` | `POST /rs/source/tournament` | `App.putTournamentSrc` |
 | `bin/post-fixture.sh` | `POST /rs/source/gamesheet` | `App.putGamesheet` |
+| `bin/post-timeline.sh` | `POST /rs/source/timeline` | `App.putTimeline` |
 
 Its committed output, `data/<season>/<id>-schedule.xml` and `<id>-games/<id>-game.xml`, is useful as realistic input. Changes to the XSD or to these endpoints must stay compatible with diu's XSLT. Its target server is set by `SRV` in `conf/diu-rip.conf`. Check that it isn't production before running its scripts.
 
@@ -51,6 +52,8 @@ Import rules:
 - A schedule upload is a full replacement: fixtures missing from it are deleted, with their events and players.
 - Clubs, seasons, series and teams are created on first reference. The series slug is the tournament slug without its last `-` segment.
 - Events for an unknown jersey number go to a placeholder "(ukendt)" person; number `9001` means a team penalty.
+- A timeline is the live log of a game: shots, goalkeeper changes, shootout attempts, comments etc. An upload replaces the game's previous one and never touches its goals, penalties or score, which come from the game sheet. Shots can't be counted from it to get totals: not every goal is logged as a shot.
+- Timeline comments are free text and can mention injuries, also of children. No resource returns them; don't add them to public output without asking.
 - XML timestamps have no zone and are parsed in the JVM's default time zone.
 
 ## Database

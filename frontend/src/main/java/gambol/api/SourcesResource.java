@@ -4,6 +4,7 @@ import gambol.ejb.App;
 import gambol.model.FixtureEntity;
 import gambol.model.TournamentEntity;
 import gambol.xml.Gamesheet;
+import gambol.xml.Timeline;
 import gambol.xml.Tournament;
 import java.net.URI;
 import jakarta.ejb.EJB;
@@ -78,6 +79,18 @@ public class SourcesResource {
         return Response
                 .created(sheetUri)
                 .entity("Upload complete. See: " + sheetUri + "\n")
+                .build();
+    }
+
+    @POST
+    @Path("timeline")
+    @Consumes({APPLICATION_JSON, APPLICATION_XML})
+    public Response putTimeline(Timeline tl) {
+        FixtureEntity f = gambol.putTimeline(tl);
+
+        return Response
+                .created(FixtureResource.addressOf(f, uriInfo))
+                .entity("Upload complete: " + tl.getEntries().size() + " timeline entries\n")
                 .build();
     }
 

@@ -344,6 +344,52 @@
         </xs:complexType>
     </xs:element>
 
+    <!-- What was logged during the game, other than the goals and penalties of the game sheet. Oldest first. -->
+    <xs:element name="timeline">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="entry" minOccurs="0" maxOccurs="unbounded" type="g:TimelineEntry" />
+            </xs:sequence>
+
+            <xs:attribute name="source-ref" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="TimelineEntry">
+        <xs:sequence>
+            <xs:element name="time" type="xs:string" />
+            <xs:element name="text" minOccurs="0" type="xs:string" />
+        </xs:sequence>
+
+        <xs:attribute name="type" type="g:TimelineEntryType" use="required" />
+        <xs:attribute name="side" type="g:FixtureSideRole" />
+        <!-- jersey number: the shooter, or the goalkeeper coming in -->
+        <xs:attribute name="number" type="xs:nonNegativeInteger" />
+        <!-- jersey number: the goalkeeper going out, or facing a shootout attempt -->
+        <xs:attribute name="goalkeeper" type="xs:nonNegativeInteger" />
+        <!-- number of the period or the shootout attempt -->
+        <xs:attribute name="round" type="xs:nonNegativeInteger" />
+    </xs:complexType>
+
+    <xs:simpleType name="TimelineEntryType" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="SHOT" />
+            <xs:enumeration value="BLOCK" />
+            <xs:enumeration value="ICING" />
+            <xs:enumeration value="OFFSIDE" />
+            <xs:enumeration value="OUT-OF-PLAY" />
+            <xs:enumeration value="TIMEOUT" />
+            <xs:enumeration value="GOALKEEPER" />
+            <xs:enumeration value="EMPTY-NET" />
+            <xs:enumeration value="GWS-GOAL" />
+            <xs:enumeration value="GWS-SAVE" />
+            <xs:enumeration value="GWS-MISS" />
+            <xs:enumeration value="PERIOD-START" />
+            <xs:enumeration value="PERIOD-END" />
+            <xs:enumeration value="COMMENT" />
+        </xs:restriction>
+    </xs:simpleType>
+
     <xs:complexType name="Roster">
         <xs:sequence>
             <xs:element name="official" minOccurs="0" maxOccurs="unbounded" type="g:Official" />
