@@ -2,50 +2,42 @@
 
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:f="jakarta.faces.core"
-                xmlns:h="jakarta.faces.html"
-                template="/WEB-INF/templates/default.xhtml">        
+                template="/WEB-INF/templates/default.xhtml">
 
     <ui:define name="app-bar">
-        <button class="menu"><img src="images/hamburger.svg" alt="Menu" /></button>
-        <h1 class="logo">Istider</h1>
-        <section class="app-bar-actions">
-        </section>
+        <h1>Istider</h1>
     </ui:define>
-    
+
     <ui:define name="content">
-
-        <div class="g-medium--half g-wide--2">
-            <h2>Vest</h2>
-            <ul class="list-links list-links--primary">
-                <li class="list__item"><a href="calendar.jsf?club=esbjerg">Esbjerg</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=frederikshavn">Frederikshavn</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=herning">Herning</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=silkeborg">Silkeborg</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=vojens">Vojens</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=aalborg">Aalborg</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=århus">Århus</a></li>
-            </ul>      
-            <ul class="list-links list-links--primary">
-                <li class="list__item"><a href="calendar.jsf?club=odense">Odense</a></li>
-            </ul>      
+        <div class="regions">
+            <section class="region">
+                <h2>Vest</h2>
+                <ul>
+                    <li><a href="calendar.jsf?club=esbjerg">Esbjerg</a></li>
+                    <li><a href="calendar.jsf?club=frederikshavn">Frederikshavn</a></li>
+                    <li><a href="calendar.jsf?club=herning">Herning</a></li>
+                    <li><a href="calendar.jsf?club=odense">Odense</a></li>
+                    <li><a href="calendar.jsf?club=silkeborg">Silkeborg</a></li>
+                    <li><a href="calendar.jsf?club=vojens">Vojens</a></li>
+                    <li><a href="calendar.jsf?club=aalborg">Aalborg</a></li>
+                    <li><a href="calendar.jsf?club=århus">Århus</a></li>
+                </ul>
+            </section>
+            <section class="region">
+                <h2>Øst</h2>
+                <ul>
+                    <li><a href="calendar.jsf?club=amager">Amager</a></li>
+                    <li><a href="calendar.jsf?club=cph-falcons">Copenhagen Falcons</a></li>
+                    <li><a href="calendar.jsf?club=gentofte">Gentofte</a></li>
+                    <li><a href="calendar.jsf?club=gladsaxe">Gladsaxe</a></li>
+                    <li><a href="calendar.jsf?club=herlev">Herlev</a></li>
+                    <li><a href="calendar.jsf?club=hvidovre">Hvidovre</a></li>
+                    <li><a href="calendar.jsf?club=ksf">KSF</a></li>
+                    <li><a href="calendar.jsf?club=rungsted">Rungsted</a></li>
+                    <li><a href="calendar.jsf?club=rødovre">Rødovre</a></li>
+                </ul>
+            </section>
         </div>
-
-        <div class="g-medium--half g-medium--last g-wide--2 g-wide--last">
-            <h2>Øst</h2>
-            <ul class="list-links list-links--primary">
-                <li class="list__item"><a href="calendar.jsf?club=amager">Amager</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=cph-lions">Copenhagen Lions</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=gentofte">Gentofte</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=gladsaxe">Gladsaxe</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=herlev">Herlev</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=hvidovre">Hvidovre</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=ksf">KSF</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=rungsted">Rungsted</a></li>
-                <li class="list__item"><a href="calendar.jsf?club=rødovre">Rødovre</a></li>
-            </ul>      
-        </div>
-
     </ui:define>
 
 </ui:composition>

@@ -4,8 +4,7 @@
                 xmlns:ui="jakarta.faces.facelets"
                 template="/WEB-INF/templates/default.xhtml">
 
-    <!-- Not main.css: it restyles all tables, and the calendar is made of tables -->
-    <ui:define name="styles">
+    <ui:define name="head">
         <link rel="stylesheet" href="styles/calendar.css"/>
         <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.19/index.global.min.js"
                 integrity="sha512-oVdWXnAvkKCjV7eICa4Hbmdrtg2z8hvsQ6lC1/GRQck7hexUrp7fCJZVU/unJviMXCJdpT1rzUpxVKVKP8IcCA==" crossorigin="anonymous"></script>

@@ -30,7 +30,7 @@ mvn package -pl frontend -am           # one module plus the modules it depends 
 - **frontend**: the WAR.
   - `gambol.ejb.App`: the one stateless EJB with practically all queries and import logic.
   - `gambol.api`: JAX-RS resources under `/gambol/rs`. Static `entity2domain` methods here map entities to XML/JSON types; the opposite direction is mostly in `App`.
-  - `calendar.xhtml`: FullCalendar page that reads `/rs/club/{slug}` and `/rs/events`.
+  - `index.xhtml` (club list) and `calendar.xhtml` (FullCalendar 6 page that reads `/rs/club/{slug}` and `/rs/events`) are styled by `styles/site.css` and `styles/calendar.css`, not by the overlay.
 
 ## Data feed
 

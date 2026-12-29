@@ -1,15 +1,10 @@
-/* The calendar page. The other pages use main.css from gambol-frontend-base. */
+/* The calendar page, on top of site.css */
 :root {
-    --brand: #3372df;
-    --home: #245bbd;
-    --ink: #1f2733;
-    --muted: #5a6675;
-    --line: #dde2e9;
     --today: #fff8e1;
 
     --fc-border-color: var(--line);
     --fc-today-bg-color: var(--today);
-    --fc-list-event-hover-bg-color: #f3f6fb;
+    --fc-list-event-hover-bg-color: var(--hover);
     --fc-button-text-color: var(--ink);
     --fc-button-bg-color: #fff;
     --fc-button-border-color: #c3cbd6;
@@ -19,54 +14,6 @@
     --fc-button-active-border-color: var(--home);
 }
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    color: var(--ink);
-    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-.app-bar {
-    background: var(--brand);
-    color: #fff;
-}
-
-.app-bar-container,
-main {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 16px;
-}
-
-.app-bar-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 64px;
-}
-
-.app-bar h1 {
-    margin: 0;
-    font-size: 26px;
-    font-weight: 600;
-}
-
-.app-bar a {
-    padding: 12px 0;
-    color: #fff;
-    white-space: nowrap;
-}
-
-main {
-    padding-top: 20px;
-    padding-bottom: 32px;
-}
-
-a:focus-visible,
 .fc .fc-button:focus-visible {
     outline: 3px solid #ffb300;
     outline-offset: 2px;
@@ -100,7 +47,7 @@ a:focus-visible,
 /* Week and month */
 .fc .fc-col-header-cell {
     padding: 6px 0;
-    background: #f5f7fa;
+    background: var(--band);
     font-weight: 600;
 }
 
@@ -192,7 +139,7 @@ a.fc-daygrid-event:hover {
 
 /* List */
 .fc .fc-list-day-cushion {
-    background: #f5f7fa;
+    background: var(--band);
 }
 
 .fc .fc-list-day-text::first-letter {
@@ -279,10 +226,6 @@ a.fc-daygrid-event:hover {
 }
 
 @media (max-width: 700px) {
-    main {
-        padding: 12px;
-    }
-
     .fc .fc-toolbar.fc-header-toolbar {
         flex-wrap: wrap;
         gap: 10px;

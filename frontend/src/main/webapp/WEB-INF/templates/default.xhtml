@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html lang="da" xmlns="http://www.w3.org/1999/xhtml"
         xmlns:h="jakarta.faces.html"
         xmlns:ui="jakarta.faces.facelets">
 
@@ -19,7 +19,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
     <meta name="apple-mobile-web-app-title" content="Istid"/>
 
-    <ui:insert name="styles"><link rel="stylesheet" href="styles/main.css"/></ui:insert>
+    <!-- Not main.css from gambol-frontend-base: it restyles all tables, and the calendar is made of tables -->
+    <link rel="stylesheet" href="styles/site.css"/>
+    <ui:insert name="head"/>
 </h:head>
 
 <h:body>
@@ -29,9 +31,6 @@
       </div>
     </header>
 
-    <nav class="navdrawer-container promote-layer">
-      <ui:insert name="nav-bar"/>
-    </nav>
     
     <main>
         <ui:insert name="content">Content</ui:insert>        
