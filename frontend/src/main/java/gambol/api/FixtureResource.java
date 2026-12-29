@@ -164,6 +164,11 @@ public class FixtureResource {
         int dd = c.get(Calendar.DAY_OF_MONTH);
         String home = entity.getHomeSide().getTeam().getSlug();
         String away = entity.getAwaySide().getTeam().getSlug();
+
+        // Older teams may have an empty club ref. No by-date address matches those either
+        if (home.isEmpty() || away.isEmpty())
+            return model;
+
         model.setMatchDetails(uriInfo.getBaseUriBuilder()
                 .path(TournamentResource.class)
                 .path(TournamentResource.class, "getFixtureByDate")

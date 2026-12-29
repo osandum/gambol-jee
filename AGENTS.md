@@ -58,6 +58,8 @@ Import rules:
 
 - Hibernate runs with `hbm2ddl.auto=validate`, and the repo contains no DDL or migrations (the Flyway plugin is configured but has no scripts). An entity mapping change needs a matching manual schema change, or deployment fails.
 - All entities share the sequence `hibernate_sequence` in steps of 1, through the generator `gambol_id` declared on `ClubEntity`. New entities need `@GeneratedValue(generator = "gambol_id")`; Hibernate's default is a sequence per table.
+- `lastmodified` (`@Version`) must never be null: Hibernate 7 then refuses to save the row or anything that refers to it.
+- Data from before about 2017 is less regular, e.g. teams with an empty club slug. Test against old seasons too.
 - Name search needs the PostgreSQL `unaccent` extension.
 - `App.loadInitialData` seeds from `initial-data.yml` at startup if there are no seasons.
 - The `GambolDS` datasource is created at image build time by `frontend/patches/wildfly-conf.cli` and configured with the `POSTGRES_*` environment variables in the Dockerfile.
