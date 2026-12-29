@@ -79,6 +79,8 @@
               <artifactId>gambol-frontend-base</artifactId>
               <excludes>
                 <exclude>WEB-INF/classes/images/sampleimage-dependency.jpg</exclude>
+                <!-- would win over index.jsp, which leads to the club list -->
+                <exclude>index.html</exclude>
               </excludes>
             </overlay>
           </overlays>
