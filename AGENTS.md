@@ -18,7 +18,7 @@ mvn package -pl frontend -am           # one module plus the modules it depends 
 ```
 
 - There are no tests against a database or a running server.
-- `frontend/push-image.sh <new-tag>` builds everything and **pushes the image to the repository named in `GAMBOL_IMAGE`**. It refuses to reuse an existing tag, and it does not deploy.
+- `frontend/push-image.sh` builds everything and **pushes the image to the repository named in `GAMBOL_IMAGE`**. The tag is just the WildFly version (`wf42`) and is overwritten each time; change it in the script when the Dockerfile moves to another WildFly. It does not deploy.
 - `frontend` overlays the `gambol-frontend-base` WAR (CSS, icons, scripts), fetched from the `osandum/mvn-repo` GitHub repository. Its source is not in this repo. Files in `frontend/src/main/webapp` win over the overlay; the overlay's `index.html` is excluded so that `index.jsp` is used.
 
 ## Modules
