@@ -24,6 +24,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import jakarta.ws.rs.WebApplicationException;
+import jakarta.ws.rs.PathParam;
+import jakarta.inject.Inject;
+import jakarta.enterprise.inject.Instance;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.ws.rs.DefaultValue;
@@ -140,6 +144,20 @@ public class RootResource {
         people.stream().forEach((entity) -> {
             res.add(PersonResource.entity2person(entity, uriInfo));
         });
+        return res;
+    }
+
+    @Inject
+    Instance<FixtureResource> fixtureResources;
+
+    @Path("fixture/{sourceRef}")
+    public FixtureResource getFixture(@PathParam("sourceRef") String sourceRef) {
+        FixtureEntity f = gambol.getFixtureBySourceRef(sourceRef);
+        if (f == null)
+            throw new WebApplicationException(Response.Status.NOT_FOUND);
+
+        FixtureResource res = fixtureResources.get();
+        res.setFixture(f);
         return res;
     }
 

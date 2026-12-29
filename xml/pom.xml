@@ -20,13 +20,6 @@
       Java classes are generated from the schema with XJC.
     </description>
 
-    <pluginRepositories>
-        <pluginRepository>
-            <id>synergian-repo</id>
-            <url>https://raw.githubusercontent.com/synergian/wagon-git/releases</url>
-        </pluginRepository>
-    </pluginRepositories>
-
     <build>
         <plugins>
             <plugin>
@@ -42,15 +35,6 @@
                 </executions>
             </plugin>
         </plugins>
-
-        <extensions>
-            <!-- mvn deploy to the git: repositories in the parent pom -->
-            <extension>
-                <groupId>ar.com.synergian</groupId>
-                <artifactId>wagon-git</artifactId>
-                <version>0.2.5</version>
-            </extension>
-        </extensions>
     </build>
 
     <dependencies>

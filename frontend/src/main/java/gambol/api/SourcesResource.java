@@ -71,10 +71,7 @@ public class SourcesResource {
         FixtureEntity f = gambol.putGamesheet(gg);
 
         // Construct resource URL:
-        TournamentEntity t = f.getTournament();
         URI sheetUri = FixtureResource.addressOf(f, uriInfo);
-        if (sheetUri == null)
-            sheetUri = addressOf(t);
 
         LOG.debug("{} {} gamesheet: {}", gg.getSourceRef(), tt.getSeason(), sheetUri);
         

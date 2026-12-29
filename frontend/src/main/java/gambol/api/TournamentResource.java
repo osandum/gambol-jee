@@ -15,8 +15,6 @@ import java.util.TimeZone;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -45,9 +43,6 @@ public class TournamentResource {
     @Inject
     App gambol;
 
-    @PersistenceContext
-    private EntityManager em;
-
     @GET
     @Produces({APPLICATION_JSON, APPLICATION_XML})
     public Tournament getTournament(@Context UriInfo uriInfo) {
@@ -60,28 +55,6 @@ public class TournamentResource {
             model.getFixtures().add(FixtureResource.entity2domain(ff, uriInfo));
         
         return model;
-    }
-
-    @PUT
-    @Consumes({APPLICATION_JSON, APPLICATION_XML})
-    public Response putTournament(Tournament tt) {
-        
-        for (TournamentEntity t : gambol.getAllTournaments())
-            if (slug.equals(t.getSlug()) && seasonId.equals(t.getSeason().getId())) {
-                LOG.info("tournament " + t.getSeason().getName() + "/" + t.getSlug() + " exists already: " + t);
-                t.setSourceRef(tt.getSourceRef());
-                return Response.noContent().build();
-            }
-        
-        TournamentEntity t = new TournamentEntity();
-        t.setSourceRef(tt.getSourceRef());
-        t.setSlug(slug);
-        t.setSeason(gambol.findOrCreateSeason(seasonId));
-        t.setName(tt.getTitle());
-        em.persist(t);
-        LOG.info("tournament " + t.getSeason().getName() + "/" + t.getSlug() + " created: " + t);
-        
-        return Response.ok().build();
     }
 
     @GET

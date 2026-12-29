@@ -443,20 +443,31 @@ public class App {
     }
 
     public FixtureEntity findFixtureBySourceRef(String sourceRef) {
+        FixtureEntity res = getFixtureBySourceRef(sourceRef);
+        if (res == null)
+            throw new IllegalArgumentException(sourceRef + ": fixture not found");
+        return res;
+    }
+
+    /**
+     * Find a fixture by its full source ref, or by the leading parts of it that
+     * game sheets use, e.g. DIU:2227:72618 for DIU:2227:72618:esbjerg:odense.
+     *
+     * @return null, unless there is exactly one such fixture
+     */
+    public FixtureEntity getFixtureBySourceRef(String sourceRef) {
         CriteriaBuilder builder = em.getCriteriaBuilder();
 
         CriteriaQuery<FixtureEntity> select = builder.createQuery(FixtureEntity.class);
         Root<FixtureEntity> fixtures = select.from(FixtureEntity.class);
-        select.where(builder.like(fixtures.get(FixtureEntity_.sourceRef), sourceRef + "%"));
+        Path<String> ref = fixtures.get(FixtureEntity_.sourceRef);
+        String prefix = sourceRef.replaceAll("([\\\\%_])", "\\\\$1") + ":%";
+        select.where(builder.or(
+                builder.equal(ref, sourceRef),
+                builder.like(ref, prefix, '\\')));
 
-        TypedQuery<FixtureEntity> q = em.createQuery(select);
-
-        try {
-            return q.getSingleResult();
-        }
-        catch (NoResultException ex) {
-            throw new IllegalArgumentException(sourceRef + ": fixture not found");
-        }
+        List<FixtureEntity> res = em.createQuery(select).setMaxResults(2).getResultList();
+        return res.size() == 1 ? res.get(0) : null;
     }
 
 

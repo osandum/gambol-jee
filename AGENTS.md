@@ -46,7 +46,8 @@ Its committed output, `data/<season>/<id>-schedule.xml` and `<id>-games/<id>-gam
 Import rules:
 
 - `source-ref` is the external identity: `DIU:<tournament>` for tournaments and `DIU:<tournament>:<game>:<home-club>:<away-club>` for fixtures. `FixtureSource` parses it to build links to the source site.
-- Game sheets carry only the first part (`DIU:<tournament>:<game>`), so `findFixtureBySourceRef` does a prefix match. The schedule must be imported before its game sheets.
+- Game sheets carry only the first part (`DIU:<tournament>:<game>`), which is unique. `App.getFixtureBySourceRef` accepts both forms, and `/rs/fixture/<ref>` is the address of a game sheet. The schedule must be imported before its game sheets.
+- The older by-date addresses (`/rs/2025/u20/9/3/esbjerg_odense`) still work, but fail for neutral venues and are ambiguous if two teams meet twice in a day. Don't generate them.
 - A schedule upload is a full replacement: fixtures missing from it are deleted, with their events and players.
 - Clubs, seasons, series and teams are created on first reference. The series slug is the tournament slug without its last `-` segment.
 - Events for an unknown jersey number go to a placeholder "(ukendt)" person; number `9001` means a team penalty.
