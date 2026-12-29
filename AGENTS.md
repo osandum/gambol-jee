@@ -16,7 +16,7 @@ mvn package -pl frontend -am           # one module plus the modules it depends 
 ```
 
 - `model/.../ClubEntityIT` (Arquillian, embedded GlassFish/Derby) is not run by `mvn verify`: failsafe is configured, but no goals are bound to it.
-- `frontend/push-abode.sh` builds the image with podman **and pushes it to the `sandum.net:5000` registry**. Run it from `frontend/`, with `xml` and `model` already installed in `~/.m2`. `model/push-abode.sh` is a stale copy; there is no Dockerfile there.
+- `frontend/push-image.sh <new-tag>` builds everything and **pushes the image to the repository named in `GAMBOL_IMAGE`**. It refuses to reuse an existing tag, and it does not deploy.
 - `frontend` overlays the `gambol-frontend-base` WAR (CSS, icons, scripts), fetched from the `osandum/mvn-repo` GitHub repository. Its source is not in this repo. Files in `frontend/src/main/webapp` win over the overlay; the overlay's `index.html` is excluded so that `index.jsp` is used.
 
 ## Modules
@@ -41,7 +41,7 @@ Data comes from the separate **diu** repo (`~/diu`, i.e. `../../diu`), a shell/X
 | `bin/post-schedule.sh`, `bin/upload-tournament.sh` | `POST /rs/source/tournament` | `App.putTournamentSrc` |
 | `bin/post-fixture.sh` | `POST /rs/source/gamesheet` | `App.putGamesheet` |
 
-Its committed output, `data/<season>/<id>-schedule.xml` and `<id>-games/<id>-game.xml`, is useful as realistic input. Changes to the XSD or to these endpoints must stay compatible with diu's XSLT. Its target server is set by `SRV` in `conf/diu-rip.conf`, which may point at production: check before running its scripts.
+Its committed output, `data/<season>/<id>-schedule.xml` and `<id>-games/<id>-game.xml`, is useful as realistic input. Changes to the XSD or to these endpoints must stay compatible with diu's XSLT. Its target server is set by `SRV` in `conf/diu-rip.conf`. Check that it isn't production before running its scripts.
 
 Import rules:
 
@@ -58,6 +58,10 @@ Import rules:
 - Name search needs the PostgreSQL `unaccent` extension.
 - `App.loadInitialData` seeds from `initial-data.yml` at startup if there are no seasons.
 - The `GambolDS` datasource is created at image build time by `frontend/patches/wildfly-conf.cli` and configured with the `POSTGRES_*` environment variables in the Dockerfile.
+
+## Deployment
+
+Hosts, registry and rollout steps are in `AGENTS.local.md` (gitignored, only on the maintainer's machine). Read it before building or deploying an image.
 
 ## Pitfalls
 
