@@ -2,94 +2,28 @@
 
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
-                xmlns:f="jakarta.faces.core"
-                xmlns:h="jakarta.faces.html"
-                template="/WEB-INF/templates/default.xhtml">        
+                template="/WEB-INF/templates/default.xhtml">
+
+    <!-- Not main.css: it restyles all tables, and the calendar is made of tables -->
+    <ui:define name="styles">
+        <link rel="stylesheet" href="styles/calendar.css"/>
+        <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.19/index.global.min.js"
+                integrity="sha512-oVdWXnAvkKCjV7eICa4Hbmdrtg2z8hvsQ6lC1/GRQck7hexUrp7fCJZVU/unJviMXCJdpT1rzUpxVKVKP8IcCA==" crossorigin="anonymous"></script>
+        <script defer="defer" src="scripts/calendar.js"></script>
+    </ui:define>
 
     <ui:define name="app-bar">
-        <button class="menu"><img src="images/hamburger.svg" alt="Menu" /></button>
-        <h1 class="logo">Istider</h1>
-        <section class="app-bar-actions">
-        </section>
+        <h1 id="club">Kampkalender</h1>
+        <a href="index.jsf">Alle klubber</a>
     </ui:define>
-
-
-    <ui:define name="nav-bar">
-    </ui:define>
-
 
     <ui:define name="content">
-        <style>
-            .fc-event.ksf-home {
-                background-color: #036fab;
-                color: white;
-            }
-            .fc-event.ksf-away {
-                background-color: #98AAB1;
-                color: #333333;              
-            }        
-            .fc-content .fc-title { 
-              display: block;
-              white-space: pre-line;
-            }
-        </style>
-
         <div id="calendar"></div>
-
-        <script type="text/javascript">
-          //<![CDATA[
-            $(document).ready(function () {
-                var
-                        qs = window.location.href.slice(window.location.href.indexOf('?') + 1),
-                        h = qs.split('&amp;'),
-                        vars = [], hash;
-                for (var i = 0; i < h.length; i++)
-                {
-                    hash = h[i].split('=');
-                    vars.push(hash[0]);
-                    vars[hash[0]] = hash[1];
-                }
-
-                var club = vars['club'];
-
-                $.getJSON('#{request.contextPath}/rs/club/' + club,
-                        function (data) {
-                            $(document).prop('title', 'Kampkalender | ' + data.name);
-                            $('h1.logo').text(data.name);
-                        });
-
-
-                // page is now ready, initialize the calendar...
-
-                $('#calendar').fullCalendar({
-                    lang: 'da',
-                    firstDay: 1,
-                    defaultView: 'basicWeek',
-                    weekNumbers: true,
-                    displayEventEnd: true,
-                    timeFormat: 'H:mm',
-                    header: {
-                        left: 'today title',
-                        center: '',
-                        right: 'prev,next basicDay,basicWeek,month'
-                    },
-                    eventSources: [
-                        {
-                            url: "#{request.contextPath}/rs/events?home=" + club,
-                            cache: true,
-                            className: 'ksf-home'
-                        },
-                        {
-                            url: "#{request.contextPath}/rs/events?away=" + club,
-                            cache: true,
-                            className: 'ksf-away'
-                        }]
-                });
-
-            });
-          //]]>
-        </script>
-
+        <p id="status" role="status"></p>
+        <ul class="legend">
+            <li><span class="swatch home"></span>Hjemmebane</li>
+            <li><span class="swatch away"></span>Udebane</li>
+        </ul>
     </ui:define>
 
 </ui:composition>

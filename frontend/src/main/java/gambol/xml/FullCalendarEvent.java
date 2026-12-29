@@ -11,7 +11,7 @@ import net.sandum.xml.XmlLocalDateTimeAdapter;
 
 /**
  * Specialized value object used to deserialize events in a JSON-format
- * directly compatible with https://fullcalendar.io/ (version 2)
+ * directly compatible with https://fullcalendar.io/ (version 6), which passes unknown fields on as extendedProps
  *
  * @author osa
  */
@@ -29,6 +29,14 @@ public class FullCalendarEvent {
     private LocalDateTime end;
 
     private URI url;
+
+    // The parts of the title, for calendar.js
+    private String home;
+    private String away;
+    private String series;
+    private String note;
+    private Integer homeScore;
+    private Integer awayScore;
 
   public String getId() {
     return id;
@@ -68,6 +76,54 @@ public class FullCalendarEvent {
 
   public void setUrl(URI url) {
     this.url = url;
+  }
+
+  public String getHome() {
+    return home;
+  }
+
+  public void setHome(String home) {
+    this.home = home;
+  }
+
+  public String getAway() {
+    return away;
+  }
+
+  public void setAway(String away) {
+    this.away = away;
+  }
+
+  public String getSeries() {
+    return series;
+  }
+
+  public void setSeries(String series) {
+    this.series = series;
+  }
+
+  public String getNote() {
+    return note;
+  }
+
+  public void setNote(String note) {
+    this.note = note;
+  }
+
+  public Integer getHomeScore() {
+    return homeScore;
+  }
+
+  public void setHomeScore(Integer homeScore) {
+    this.homeScore = homeScore;
+  }
+
+  public Integer getAwayScore() {
+    return awayScore;
+  }
+
+  public void setAwayScore(Integer awayScore) {
+    this.awayScore = awayScore;
   }
 
   public String toString() {

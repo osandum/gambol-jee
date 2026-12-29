@@ -251,6 +251,12 @@ public class RootResource {
             e.setTitle("\uD83C\uDFD2 " + f.getEventTitle());
             e.setStart(LocalDateTime.ofInstant(f.getStartTime().toInstant(), ZoneId.systemDefault()));
             e.setEnd(LocalDateTime.ofInstant(f.estimateEndTime().toInstant(), ZoneId.systemDefault()));
+            e.setHome(f.getHomeSide().getTeam().getName());
+            e.setAway(f.getAwaySide().getTeam().getName());
+            e.setHomeScore(f.getHomeSide().getScore());
+            e.setAwayScore(f.getAwaySide().getScore());
+            e.setSeries(f.getTournament().getSeries().getName());
+            e.setNote(StringUtils.trimToNull(f.getTitleAnnotation()));
             e.setUrl(FixtureSource.forSourceRef(srcRef).getGamesheetUrl());
 
             res.add(e);

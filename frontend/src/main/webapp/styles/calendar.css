@@ -1,0 +1,319 @@
+/* The calendar page. The other pages use main.css from gambol-frontend-base. */
+:root {
+    --brand: #3372df;
+    --home: #245bbd;
+    --ink: #1f2733;
+    --muted: #5a6675;
+    --line: #dde2e9;
+    --today: #fff8e1;
+
+    --fc-border-color: var(--line);
+    --fc-today-bg-color: var(--today);
+    --fc-list-event-hover-bg-color: #f3f6fb;
+    --fc-button-text-color: var(--ink);
+    --fc-button-bg-color: #fff;
+    --fc-button-border-color: #c3cbd6;
+    --fc-button-hover-bg-color: #eef2f8;
+    --fc-button-hover-border-color: #c3cbd6;
+    --fc-button-active-bg-color: var(--home);
+    --fc-button-active-border-color: var(--home);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.app-bar {
+    background: var(--brand);
+    color: #fff;
+}
+
+.app-bar-container,
+main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.app-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+}
+
+.app-bar h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.app-bar a {
+    padding: 12px 0;
+    color: #fff;
+    white-space: nowrap;
+}
+
+main {
+    padding-top: 20px;
+    padding-bottom: 32px;
+}
+
+a:focus-visible,
+.fc .fc-button:focus-visible {
+    outline: 3px solid #ffb300;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* Toolbar */
+.fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 16px;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.fc .fc-button {
+    min-height: 40px;
+    font-size: 15px;
+}
+
+.fc .fc-button:disabled {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+    color: #fff;
+}
+
+/* Week and month */
+.fc .fc-col-header-cell {
+    padding: 6px 0;
+    background: #f5f7fa;
+    font-weight: 600;
+}
+
+.fc .fc-daygrid-week-number {
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.fc-dayGridWeek-view .fc-daygrid-day-frame {
+    min-height: 220px;
+}
+
+.fc .fc-daygrid-event {
+    margin: 0 4px 6px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: normal;
+}
+
+.fc-daygrid-event.home {
+    border-color: var(--home);
+    background: var(--home);
+}
+
+.fc-daygrid-event.away {
+    border-color: #93a1b3;
+    background: #fff;
+}
+
+.fc-daygrid-event.home .fc-event-main {
+    color: #fff;
+}
+
+.fc-daygrid-event.away .fc-event-main {
+    color: var(--ink);
+}
+
+a.fc-daygrid-event:hover {
+    text-decoration: underline;
+}
+
+/* A game, as on a scoreboard */
+.game,
+.game .note {
+    display: block;
+}
+
+.game .head,
+.game .team {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.game .head {
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+.game .time {
+    font-weight: 700;
+}
+
+.game .name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.game .score {
+    font-variant-numeric: tabular-nums;
+}
+
+.game .note,
+.game .winner {
+    font-weight: 700;
+}
+
+.fc-dayGridMonth-view .game {
+    font-size: 12px;
+}
+
+.fc-dayGridMonth-view .game .head {
+    font-size: 12px;
+}
+
+/* List */
+.fc .fc-list-day-cushion {
+    background: #f5f7fa;
+}
+
+.fc .fc-list-day-text::first-letter {
+    text-transform: uppercase;
+}
+
+.fc .fc-list-day.fc-day-today .fc-list-day-cushion {
+    background: var(--today);
+}
+
+.fc .fc-list-event-time {
+    width: 1px;
+    font-weight: 700;
+}
+
+.fc .fc-list-event td {
+    padding: 10px 12px;
+}
+
+.fc .fc-list-event a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.fc .fc-list-event:hover a .name {
+    text-decoration: underline;
+}
+
+.fc-list-event .game {
+    max-width: 420px;
+}
+
+.fc-list-event .head {
+    color: var(--muted);
+}
+
+.fc-list-event.home .fc-list-event-dot,
+.swatch.home {
+    border: 1px solid var(--home);
+    background: var(--home);
+}
+
+.fc-list-event.away .fc-list-event-dot,
+.swatch.away {
+    border: 1px solid #6f7f93;
+    background: #fff;
+}
+
+.fc-list-event .fc-list-event-dot,
+.swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.fc .fc-list-empty {
+    display: none;
+}
+
+/* Below the calendar */
+#status {
+    margin: 16px 0;
+    color: var(--muted);
+}
+
+#status:empty {
+    margin-bottom: 0;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 12px;
+    }
+
+    .fc .fc-toolbar.fc-header-toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .fc .fc-toolbar-chunk:nth-child(2) {
+        order: -1;
+        width: 100%;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 18px;
+    }
+
+    .fc .fc-button {
+        min-height: 44px;
+    }
+
+    /* Seven columns don't fit: let week and month scroll sideways */
+    #calendar:has(.fc-daygrid) .fc-view-harness {
+        overflow-x: auto;
+    }
+
+    .fc .fc-daygrid {
+        min-width: 840px;
+    }
+}
+
+@media print {
+    .app-bar a,
+    .fc .fc-toolbar-chunk:not(:nth-child(2)) {
+        display: none;
+    }
+}
