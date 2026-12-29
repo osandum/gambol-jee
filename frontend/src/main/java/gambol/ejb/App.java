@@ -73,6 +73,7 @@ import javax.persistence.criteria.Subquery;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 
 /**
@@ -282,7 +283,10 @@ public class App {
             return;
 
         InputStream is = getClass().getResourceAsStream("/initial-data.yml");
-        Map<String, List<Object>> oo = (Map<String, List<Object>>) new Yaml().load(is);
+        // SnakeYAML 2 rejects class tags like !!gambol.model.ClubEntity unless allowed:
+        LoaderOptions options = new LoaderOptions();
+        options.setTagInspector(tag -> tag.getClassName().startsWith("gambol.model."));
+        Map<String, List<Object>> oo = (Map<String, List<Object>>) new Yaml(options).load(is);
 
         LOG.info(oo.toString());
 
