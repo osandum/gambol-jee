@@ -89,10 +89,6 @@ public class App {
     @PersistenceContext
     private EntityManager em;
 
-    public void sayHello() {
-        LOG.info("Yo, environment");
-    }
-
     public PersonEntity getPersonById(long personId) {
         return em.find(PersonEntity.class, personId);
     }
@@ -154,15 +150,14 @@ public class App {
     }
 
     public List<SeasonEntity> getSeasons() {
-        // OMG!
         CriteriaQuery<SeasonEntity> cq = em.getCriteriaBuilder().createQuery(SeasonEntity.class);
-        CriteriaQuery<SeasonEntity> all = cq.select(cq.from(SeasonEntity.class)); //.orderBy(Ord);
+        CriteriaQuery<SeasonEntity> all = cq.select(cq.from(SeasonEntity.class));
         return em.createQuery(all).getResultList();
     }
 
     public List<SeriesEntity> getSeries() {
         CriteriaQuery<SeriesEntity> cq = em.getCriteriaBuilder().createQuery(SeriesEntity.class);
-        CriteriaQuery<SeriesEntity> all = cq.select(cq.from(SeriesEntity.class)); //.orderBy(Ord);
+        CriteriaQuery<SeriesEntity> all = cq.select(cq.from(SeriesEntity.class));
         return em.createQuery(all).getResultList();
     }
 
@@ -193,7 +188,6 @@ public class App {
     public List<ClubEntity> getClubs() {
         CriteriaBuilder builder = em.getCriteriaBuilder();
 
-        // OMG!
         CriteriaQuery<ClubEntity> q = builder.createQuery(ClubEntity.class);
         Root<ClubEntity> club = q.from(ClubEntity.class);
         q.orderBy(builder.asc(club.get(ClubEntity_.country)),
@@ -266,9 +260,8 @@ public class App {
     }
 
     public List<TournamentEntity> getAllTournaments() {
-        // OMG!
         CriteriaQuery<TournamentEntity> cq = em.getCriteriaBuilder().createQuery(TournamentEntity.class);
-        CriteriaQuery<TournamentEntity> all = cq.select(cq.from(TournamentEntity.class)); //.orderBy(Ord);
+        CriteriaQuery<TournamentEntity> all = cq.select(cq.from(TournamentEntity.class));
         TypedQuery<TournamentEntity> allQuery = em.createQuery(all);
         List<TournamentEntity> res = allQuery.getResultList();
 
@@ -380,7 +373,7 @@ public class App {
 
         // 3) delete fixtures, if any, still remaining in map from step 1).
         for (FixtureEntity f : all.values()) {
-            // this all *shuould* be achievable with cascade = ALL and
+            // this all *should* be achievable with cascade = ALL and
             // orphanRemoval = true in some combination, but I didn't manage
             // to get it working, so here we go handheld:
             for (FixtureEventEntity fe : f.getEvents())
@@ -492,7 +485,6 @@ public class App {
         CriteriaQuery<GoalEventEntity> q = builder.createQuery(GoalEventEntity.class);
         Root<GoalEventEntity> goal = q.from(GoalEventEntity.class);
         Join<FixturePlayerEntity, PersonEntity> scorer = goal.join(GoalEventEntity_.player).join(FixturePlayerEntity_.person);
-        //  Join<FixturePlayerEntity, PersonEntity> assist = goal.join(GoalEventEntity_.assists).join(FixturePlayerEntity_.person);
         Join<GoalEventEntity, FixtureEntity> fixture = goal.join(GoalEventEntity_.fixture);
 
         q.where(builder.equal(scorer.get(PersonEntity_.id), personId));
@@ -514,7 +506,6 @@ public class App {
         CriteriaQuery<PenaltyEventEntity> q = builder.createQuery(PenaltyEventEntity.class);
         Root<PenaltyEventEntity> penalties = q.from(PenaltyEventEntity.class);
         Join<FixturePlayerEntity, PersonEntity> scorer = penalties.join(PenaltyEventEntity_.player).join(FixturePlayerEntity_.person);
-        //  Join<FixturePlayerEntity, PersonEntity> assist = goal.join(GoalEventEntity_.assists).join(FixturePlayerEntity_.person);
         Join<PenaltyEventEntity, FixtureEntity> fixture = penalties.join(PenaltyEventEntity_.fixture);
 
         q.where(builder.equal(scorer.get(PersonEntity_.id), personId));
@@ -587,7 +578,6 @@ public class App {
             throw new IllegalArgumentException("query at least three characters");
 
         tq.where(wheres.toArray(new Predicate[0]));
-      //tq.orderBy(b.asc(_lastName), b.asc(_firstName));
 
         List<Tuple> res = em.createQuery(tq).setMaxResults(1001).getResultList();
 
@@ -625,47 +615,6 @@ public class App {
         return rr;
     }
 
-    public List<FixturePlayerEntity> getPlayers__(PlayersQueryParam param) {
-        long t1 = System.currentTimeMillis();
-
-        CriteriaBuilder b = em.getCriteriaBuilder();
-
-        CriteriaQuery<FixturePlayerEntity> q = b.createQuery(FixturePlayerEntity.class);
-        Root<FixturePlayerEntity> players = q.from(FixturePlayerEntity.class);
-
-        Path<PersonEntity> person = players.get(FixturePlayerEntity_.person);
-        Path<FixtureEntity> fixture = players.get(FixturePlayerEntity_.fixture);
-
-        Expression<String> _firstName = b.upper(b.function("unaccent", String.class, person.get(PersonEntity_.firstNames)));
-        Expression<String> _lastName = b.upper(b.function("unaccent", String.class, person.get(PersonEntity_.lastName)));
-        List<Predicate> wheres = new LinkedList<>();
-
-        int s = 0;
-        if (param.getName() != null) {
-            for (String n : param.getName().split("\\h+"))
-            {
-                String p = n.toUpperCase().trim();
-                s += p.length();
-                wheres
-                    .add(b.or(b.like(_firstName, "%" + p + "%"), b.like(_lastName, "%" + p + "%")));
-            }
-        }
-
-        if (s < 3)
-            throw new IllegalArgumentException("query at least three characters");
-
-        q.where(wheres.toArray(new Predicate[0]));
-        q.orderBy(b.asc(_lastName), b.asc(_firstName));
-        List<FixturePlayerEntity> res =
-                em.createQuery(q).setMaxResults(101).getResultList();
-
-        long t2 = System.currentTimeMillis();
-
-        LOG.info("{}: {} player(s) retrieved ({}ms)", param, res.size(), t2-t1);
-
-        return res;
-    }
-
     public List<PersonEntity> getPeople(PlayersQueryParam param) {
         long t1 = System.currentTimeMillis();
 
@@ -701,39 +650,6 @@ public class App {
         long t2 = System.currentTimeMillis();
 
         LOG.info("{}: {} person(s) retrieved ({}ms)", param, res.size(), t2-t1);
-
-        return res;
-    }
-
-    public List<FixtureEntity> _pageOfFixtures(FixturesQueryParam param) {
-        long t1 = System.currentTimeMillis();
-
-        CriteriaBuilder b = em.getCriteriaBuilder();
-
-        CriteriaQuery<FixtureEntity> q = b.createQuery(FixtureEntity.class);
-        Root<FixtureEntity> fixtures = q.from(FixtureEntity.class);
-
-        if (param.getLastFixtureRef() != null) {
-            Subquery<String> sq = q.subquery(String.class);
-            Root<FixtureEntity> sfixture = sq.from(FixtureEntity.class);
-            sq.select(sortKeyOf(sfixture));
-            sq.where(b.equal(sfixture.get(FixtureEntity_.sourceRef), param.getLastFixtureRef()));
-
-            Expression<String> v = sortKeyOf(fixtures);
-            q.where(b.greaterThan(v, sq));
-        }
-
-        q.orderBy(b.asc(fixtures.get(FixtureEntity_.startTime)),
-                  b.asc(fixtures.get(FixtureEntity_.tournament).get(TournamentEntity_.slug)),
-                  b.asc(fixtures.get(FixtureEntity_.id)));
-
-        List<FixtureEntity> res = em.createQuery(q)
-                .setMaxResults(500)
-                .getResultList();
-
-        long t2 = System.currentTimeMillis();
-
-        LOG.info("{}: next {} fixture(s) retrieved ({}ms)", param, res.size(), t2-t1);
 
         return res;
     }
@@ -807,13 +723,6 @@ public class App {
             wheres.add(reverse ?  builder.lessThan(v, sq) : builder.greaterThan(v, sq));
         }
 
-      /*  {
-            ListJoin<FixtureEntity, FixturePlayerEntity> player = fixtures.join(FixtureEntity_.players);
-            Join<FixturePlayerEntity, PersonEntity> person = player.join(FixturePlayerEntity_.person);
-            Path<String> personSlug = person.get(PersonEntity_.slug);
-            builder.equal(personSlug, param....)
-        }*/
-
         if (!param.clubRef.isEmpty() || !param.homeClubRef.isEmpty() || !param.awayClubRef.isEmpty() || param.hasGamesheet != null) {
 
             Join<FixtureEntity, FixtureSideEntity> homeSide = fixtures.join(FixtureEntity_.homeSide);
@@ -827,7 +736,6 @@ public class App {
             if (!param.clubRef.isEmpty() || !param.awayClubRef.isEmpty()) {
                 Set<String> clubRefs = new HashSet<>();
                 clubRefs.addAll(param.clubRef);
-             // clubRefs.addAll(param.homeClubRef);
                 clubRefs.addAll(param.awayClubRef);
 
                 wheres.add(
@@ -886,18 +794,6 @@ public class App {
         LOG.info("{}: {} fixture(s) retrieved ({}ms)", param, res.size(), t2-t1);
 
         return res;
-
-/*
-        root.j
-        query.select(root);
-        query.where(
-                builder.equal(root.get("slug"), slug),
-                builder.equal(root.get("season").get("id"), seasonId));
-
-        return em.createQuery(query).setMaxResults(1).getSingleResult();
-
-        throw new RuntimeException("Not implemented");
-*/
     }
 
     public FixtureEntity putGamesheet(Gamesheet gg) {
@@ -954,9 +850,6 @@ public class App {
             updateFixtureRoster(f, r.getSide(), r.getPlayers());
 
         updateFixtureEvents(f, gg.getEvents());
-
-        for (Roster r : gg.getRosters())
-            trimFixtureRoster(f, r.getSide(), r.getPlayers());
 
         f.setSheet(GamesheetStatus.READY);
 
@@ -1100,9 +993,6 @@ public class App {
         }
     }
 
-    private void trimFixtureRoster(FixtureEntity fixture, FixtureSideRole role, List<Player> players) {
-    }
-
     private void updateFixtureRoster(FixtureEntity fixture, FixtureSideRole role, List<Player> players) {
         FixtureSideEntity side = fixture.getSide(role);
         LOG.debug("===== {} ROSTER ======", side.getTeam().getName());
@@ -1138,7 +1028,6 @@ public class App {
                 fp.setLineupPosition(p.getPos());
                 em.persist(fp);
                 side.getPlayers().add(fp);
-             // nf.add(f);
                 LOG.info("{} created", fp);
             }
             else {

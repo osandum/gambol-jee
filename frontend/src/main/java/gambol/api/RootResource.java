@@ -19,7 +19,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
@@ -79,23 +78,6 @@ public class RootResource {
         });
         return res;
     }
-/*
-    @Path("{season: [0-9]{4}}")
-    public SeasonResource getSeason(@PathParam("season") String slug) {
-        LOG.info("... season[{}]?", slug);
-        for (SeasonEntity se : gambol.getSeasons())
-            if (slug.equals(se.getId())) {
-                LOG.info("... {}? found {}: \"{}\"", slug, se.getId(), se.getName());
-                SeasonResource res = CDI.current().select(SeasonResource.class).get();
-                LOG.info("... going with {}", res);
-                res.se = se;
-                return res;
-            }
-            else {
-                LOG.info("... {}? not found {}: \"{}\"", slug, se.getId(), se.getName());
-            }
-        throw new WebApplicationException(Response.Status.NOT_FOUND);
-    }*/
 
     @GET
     @Path("clubs")
@@ -136,10 +118,6 @@ public class RootResource {
 
         List<Person> res = new LinkedList<>();
         for (Map.Entry<PersonEntity, Map<ClubEntity, Set<SeasonEntity>>> ps : players.entrySet()) {
-            System.out.println("# " + ps.getKey());
-            for (Map.Entry<ClubEntity, Set<SeasonEntity>> sx : ps.getValue().entrySet())
-              System.out.println("#       " + sx.getKey() + ": " + Arrays.toString(sx.getValue().toArray()));
-            System.out.println("# ------");
             res.add(PersonResource.entity2person(ps.getKey(), uriInfo));
         }
 
@@ -223,13 +201,6 @@ public class RootResource {
         res.setMaxResults(maxResults);
         return res;
     }
-
-  /*@GET
-    @Path("{seasonId}")
-    @Produces(APPLICATION_JSON)
-    public List<Tournament> getSeasonResource(@PathParam("seasonId") String seasonId) {
-        return null;
-    }*/
 
     @GET
     @Path("events")

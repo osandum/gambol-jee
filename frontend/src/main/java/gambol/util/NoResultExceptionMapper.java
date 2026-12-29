@@ -1,11 +1,11 @@
 package gambol.util;
 
-import java.util.logging.Logger;
 import jakarta.ejb.EJBTransactionRolledbackException;
-import jakarta.inject.Inject;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -14,8 +14,7 @@ import jakarta.ws.rs.ext.Provider;
 @Provider
 public class NoResultExceptionMapper implements ExceptionMapper<EJBTransactionRolledbackException> {
 
-    @Inject
-    private Logger LOG;
+    private final static Logger LOG = LoggerFactory.getLogger(NoResultExceptionMapper.class);
 
     @Override
     public Response toResponse(EJBTransactionRolledbackException ex) {

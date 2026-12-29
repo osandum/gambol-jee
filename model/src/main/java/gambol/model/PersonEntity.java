@@ -88,18 +88,6 @@ public class PersonEntity implements Serializable {
     }
 
 
-  /*private List<? extends FixturePersonEntity> fixturesPlayes;
-
-    @OneToMany(mappedBy = "person")
-    public List<? extends FixturePersonEntity> getFixturesPlayed() {
-        return fixturesPlayes;
-    }
-
-    public void setFixturesPlayed(List<? extends FixturePersonEntity> fps) {
-        this.fixturesPlayes = fps;
-    }*/
-
-
     @Override
     public String toString() {
         return "["+id+":" + String.valueOf(lastName).toUpperCase() + ", " + firstNames + "]";
@@ -110,12 +98,6 @@ public class PersonEntity implements Serializable {
     }
 
     private String generateSlug() {
-/*  slug = translate(left(lower(unaccent(substr(firstnames, 1, 1) || lastname)), 11) || '_'
-      || substr('bcdfghkmnpqrstvwxz', (random() * id)::integer % 18 + 1, 1)
-      || substr('aeiouy18', (random() * id)::integer % 8 + 1, 1)
-      || substr('bcdfhkmnpqrstwxz2345679', (random() * id)::integer % 23 + 1, 1)
-      || substr('bcdfhkmnpqrstwxz2345679', (random() * id)::integer % 23 + 1, 1), ' -/,', '')
-*/
         String name;
         if (StringUtils.isEmpty(firstNames))
             name = lastName;

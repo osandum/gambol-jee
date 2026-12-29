@@ -1,7 +1,6 @@
 package gambol.xml;
 
 import java.net.URL;
-import java.util.List;
 import javax.xml.XMLConstants;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;

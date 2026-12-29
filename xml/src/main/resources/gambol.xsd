@@ -18,8 +18,6 @@
                     <xs:element name="section" minOccurs="0" maxOccurs="unbounded" type="g:Section"/>
                 </xs:sequence>
                 <xs:element name="tournament" type="g:Tournament" />
-                <!--xs:element name="fixture" type="g:Fixture" /-->
-                <!--xs:element name="gamesheet" type="g:Gamesheet" /-->
             </xs:choice>
 
             <xs:attribute name="season" type="xs:string" />
@@ -35,21 +33,6 @@
     </xs:element>
 
     <xs:element name="fixture-events" type="g:FixtureEvents" />
-
-    <!-- xs:element name="tournament-source">
-        <xs:complexType>
-            <xs:sequence>
-
-                <xs:element name="fixtures">
-                    <xs:complexType>
-                        <xs:sequence>
-                            <xs:element name="fixture" minOccurs="0" maxOccurs="unbounded" type="g:Fixture"/>
-                        </xs:sequence>
-                    </xs:complexType>
-                </xs:element>
-            </xs:sequence>
-        </xs:complexType>
-    </xs:element -->
 
     <xs:element name="club">
         <xs:complexType>
@@ -126,7 +109,6 @@
         </xs:sequence>
 
         <xs:attribute name="season" type="xs:string" />
-        <!-- xs:attribute name="association" type="xs:string" / -->
         <xs:attribute name="source-ref" type="xs:string" use="required" />
         <xs:attribute name="series" type="xs:string">
             <xs:annotation>
@@ -167,7 +149,6 @@
         <xs:attribute name="gamesheet" type="g:GamesheetStatus" />
         <xs:attribute name="arena" type="xs:string"/>
     </xs:complexType>
-    <!-- /xs:element -->
 
     <xs:element name="series" type="g:Series" />
 
@@ -179,7 +160,6 @@
 
         <xs:attribute name="slug" type="xs:string" />
     </xs:complexType>
-    <!-- /xs:element -->
 
     <xs:simpleType name="FixtureSideRole" final="restriction">
         <xs:restriction base="xs:string">

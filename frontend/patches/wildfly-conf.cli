@@ -1,13 +1,4 @@
-##
-##  Executed during docker build to patch configuration
-##
-##  Dockerfile except:
-##
-##    | ADD ./patches/ /tmp/
-##    | USER jboss
-##    | RUN /opt/jboss/wildfly/bin/jboss-cli.sh --file=/tmp/wildfly-conf.cli
-##    | ...
-##
+# Run by the Dockerfile to configure WildFly in the image
 
 # Launch stand-alone server to modify:
 embed-server --std-out=echo --server-config=standalone.xml
@@ -29,7 +20,7 @@ module add \
 # Set Undertow proxy-address-forwarding=true to reflect X-Forwarded-For:
 /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=proxy-address-forwarding,value=true)
 
-# Send the bare domain to the app instead of the Wildfly welcome page:
+# Send the bare domain to the app instead of the WildFly welcome page:
 /subsystem=undertow/configuration=filter/rewrite=root-to-gambol:add(target="/gambol/",redirect=true)
 /subsystem=undertow/server=default-server/host=default-host/filter-ref=root-to-gambol:add(predicate="path('/')")
 

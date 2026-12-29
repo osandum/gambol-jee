@@ -23,8 +23,6 @@ import java.util.TimeZone;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateful;
 import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.Context;
@@ -38,7 +36,6 @@ import org.slf4j.LoggerFactory;
  * @author osa
  */
 @Stateful
-//@Path("fixture/{fixtureId}")
 public class FixtureResource {
 
     private final static Logger LOG = LoggerFactory.getLogger(FixtureResource.class);
@@ -46,8 +43,6 @@ public class FixtureResource {
     @EJB
     App gambol;
 
-//    @PathParam("fixtureId")
-//    long fixtureId;
     
 
     private FixtureEntity fixture;
@@ -156,7 +151,6 @@ public class FixtureResource {
         if (entity.getStartTime() == null)
             return model;
 
-//      model.setMatchDetails(uriInfo.getBaseUriBuilder().path(FixtureResource.class).build(entity.getId()));
         
         Calendar c = Calendar.getInstance(CPH);
         c.setTime(entity.getStartTime());

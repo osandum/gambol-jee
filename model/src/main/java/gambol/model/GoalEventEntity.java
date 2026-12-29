@@ -50,33 +50,6 @@ public class GoalEventEntity extends FixtureEventEntity {
         this.assists = players;
     }
 
-/*
-    @ManyToMany
-    @JoinTable(name = "goal_part_positive")
-    private Set<FixturePlayerEntity> positiveParticipants;
-
-    @ManyToMany
-    @JoinTable(name = "goal_part_negative")
-    private Set<FixturePlayerEntity> negativeParticipants;
-
-    public Set<FixturePlayerEntity> getPositiveParticipants() {
-        return positiveParticipants;
-    }
-
-    public void setPositiveParticipants(Set<FixturePlayerEntity> players) {
-        this.positiveParticipants = players;
-    }
-
-
-    public Set<FixturePlayerEntity> getNegativeParticipants() {
-        return negativeParticipants;
-    }
-
-    public void setNegativeParticipants(Set<FixturePlayerEntity> players) {
-        this.negativeParticipants = players;
-    }
-*/
-
     @Override
     public String toString() {
         return "[GOAL:"+getId()+" " + getGameTimeSecond()/60 + ":"+getGameTimeSecond()%60+" " + getPlayer() + "]";
@@ -112,9 +85,6 @@ public class GoalEventEntity extends FixtureEventEntity {
             ge.getAssists().add(ar);
         }
         ge.setGameSituation(getGameSituation());
-
-//      if (uriInfo != null)
-//          ge.setFixture(uriInfo.getBaseUriBuilder().path(FixtureResource.class).build(getFixture().getId()));
 
         return ge;
     }

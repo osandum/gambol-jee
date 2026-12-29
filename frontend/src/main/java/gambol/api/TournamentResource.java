@@ -19,7 +19,6 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
-import jakarta.ws.rs.container.ResourceContext;
 import jakarta.ws.rs.core.Context;
 import static jakarta.ws.rs.core.MediaType.*;
 import jakarta.ws.rs.core.Response;
@@ -37,9 +36,6 @@ public class TournamentResource {
 
     private final static Logger LOG = LoggerFactory.getLogger(TournamentResource.class);
 
-    @Context
-    ResourceContext context;
-    
     @PathParam("seasonId")
     String seasonId;
 
@@ -123,9 +119,7 @@ public class TournamentResource {
     @Inject
     Instance<FixtureResource> fixtureResources;
     
-//  @GET
     @Path("{mm}/{dd}/{home: [^_]+}_{away}")
-//  @Produces({APPLICATION_JSON, APPLICATION_XML})
     public FixtureResource getFixtureByDate(
             @PathParam("mm") int month,
             @PathParam("dd") int dayOfMonth,

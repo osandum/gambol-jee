@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Gambol is an ice hockey fixture calendar and game sheet store: a Java 21 / Jakarta EE 11 WAR on WildFly 42 (Hibernate 7) with PostgreSQL. It serves a REST API, iCal feeds and a small JSF calendar UI (in Danish). The README and `.s2i/` are leftovers from OpenShift hosting.
+Gambol is an ice hockey fixture calendar and game sheet store: a Java 21 / Jakarta EE 11 WAR on WildFly 42 (Hibernate 7) with PostgreSQL. It serves a REST API, iCal feeds and a small JSF calendar UI (in Danish).
 
 ## Commands
 
@@ -17,7 +17,7 @@ mvn test -pl xml -Dtest=GamesheetParserTest#parseGame25977   # single test
 mvn package -pl frontend -am           # one module plus the modules it depends on
 ```
 
-- `model/.../ClubEntityIT` (Arquillian, embedded GlassFish/Derby) is not run by `mvn verify`: failsafe is configured, but no goals are bound to it. Its container is still GlassFish 5 (`javax.*`), so it can't run until that is upgraded.
+- There are no tests against a database or a running server.
 - `frontend/push-image.sh <new-tag>` builds everything and **pushes the image to the repository named in `GAMBOL_IMAGE`**. It refuses to reuse an existing tag, and it does not deploy.
 - `frontend` overlays the `gambol-frontend-base` WAR (CSS, icons, scripts), fetched from the `osandum/mvn-repo` GitHub repository. Its source is not in this repo. Files in `frontend/src/main/webapp` win over the overlay; the overlay's `index.html` is excluded so that `index.jsp` is used.
 
@@ -31,8 +31,6 @@ mvn package -pl frontend -am           # one module plus the modules it depends 
   - `gambol.ejb.App`: the one stateless EJB with practically all queries and import logic.
   - `gambol.api`: JAX-RS resources under `/gambol/rs`. Static `entity2domain` methods here map entities to XML/JSON types; the opposite direction is mostly in `App`.
   - `calendar.xhtml`: FullCalendar page that reads `/rs/club/{slug}` and `/rs/events`.
-
-`FixturesQueryParam`, `PlayersQueryParam` and `initial-data.yml` exist as identical copies in both `model` and `frontend`. Keep them in sync.
 
 ## Data feed
 
@@ -56,7 +54,7 @@ Import rules:
 
 ## Database
 
-- Hibernate runs with `hbm2ddl.auto=validate`, and the repo contains no DDL or migrations (the Flyway plugin is configured but has no scripts). An entity mapping change needs a matching manual schema change, or deployment fails.
+- Hibernate runs with `hbm2ddl.auto=validate`, and the repo contains no DDL or migrations (the `schema_version` table is a leftover from Flyway). An entity mapping change needs a matching manual schema change, or deployment fails.
 - All entities share the sequence `hibernate_sequence` in steps of 1, through the generator `gambol_id` declared on `ClubEntity`. New entities need `@GeneratedValue(generator = "gambol_id")`; Hibernate's default is a sequence per table.
 - `lastmodified` (`@Version`) must never be null: Hibernate 7 then refuses to save the row or anything that refers to it.
 - Data from before about 2017 is less regular, e.g. teams with an empty club slug. Test against old seasons too.

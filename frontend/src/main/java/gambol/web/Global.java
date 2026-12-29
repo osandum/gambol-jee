@@ -19,21 +19,6 @@ public class Global implements ServletContextListener {
         
     @Override
     public void contextInitialized(ServletContextEvent evt) {
-        app.sayHello();
-        
-        
-  /*      
-        EntityTransaction x = em.getTransaction();
-        x.begin();
-        try {
-            }
-            x.commit();
-        }
-        catch (Exception ex)
-        {
-            x.rollback();
-        }
-*/
         app.loadInitialData();
     }
 

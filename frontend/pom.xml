@@ -16,7 +16,7 @@
 
   <name>Frontend web</name>
   <description>
-    Testing the Wildfly AS 11 on OpenShift 3
+    REST API, iCal feeds and calendar pages, packaged for WildFly
   </description>
 
   <dependencies>
@@ -61,7 +61,7 @@
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-jdk14</artifactId>
-      <version>1.7.28</version>
+      <version>${version.slf4j}</version>
       <scope>runtime</scope>
     </dependency>
   </dependencies>
@@ -75,14 +75,11 @@
         <artifactId>maven-war-plugin</artifactId>
         <version>3.3.2</version>
         <configuration>
-          <failOnMissingWebXml>false</failOnMissingWebXml>
-
           <overlays>
             <overlay>
               <groupId>gambol</groupId>
               <artifactId>gambol-frontend-base</artifactId>
               <excludes>
-                <exclude>WEB-INF/classes/images/sampleimage-dependency.jpg</exclude>
                 <!-- would win over index.jsp, which leads to the club list -->
                 <exclude>index.html</exclude>
               </excludes>
@@ -99,8 +96,8 @@
         <executions>
           <!--
            ! Fetch the PostgreSQL JDBC driver jar into ./target/patches.
-           ! From there, the docker build will place it in /tmp and execute
-           ! wildfly-conf.cli to patch it from there into the Wildfly image
+           ! From there, the image build copies it to /tmp, where wildfly-conf.cli
+           ! installs it into WildFly
            ! -->
           <execution>
             <id>copy</id>
@@ -122,37 +119,6 @@
         </executions>
       </plugin>
 
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-resources-plugin</artifactId>
-        <version>3.3.0</version>
-      </plugin>
-
-      <plugin>
-        <groupId>org.wildfly.plugins</groupId>
-        <artifactId>wildfly-maven-plugin</artifactId>
-        <version>4.2.0.Final</version>
-      </plugin>
-
-      <plugin>
-        <groupId>com.google.cloud.tools</groupId>
-        <artifactId>jib-maven-plugin</artifactId>
-        <version>3.4.0</version>
-        <configuration>
-          <container>
-            <creationTime>USE_CURRENT_TIMESTAMP</creationTime>
-            <entrypoint>INHERIT</entrypoint>
-            <format>Docker</format>
-          </container>
-          <to>
-            <image>sandum.net:5000/osa/myimage</image>
-            <tags>
-              <tag>latest</tag>
-            </tags>
-          </to>
-        </configuration>
-      </plugin>
-
     </plugins>
 
     <resources>
@@ -162,42 +128,6 @@
       </resource>
     </resources>
   </build>
-
-  <profiles>
-    <profile>
-      <!-- When built in OpenShift the 'openshift' profile will be used when invoking mvn. -->
-      <!-- Use this profile for any OpenShift specific customization your app will need. -->
-      <!-- By default that is to put the resulting archive into the 'deployments' folder. -->
-      <!-- http://maven.apache.org/guides/mini/guide-building-for-different-environments.html -->
-      <id>openshift</id>
-      <build>
-        <finalName>${project.artifactId}</finalName>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-war-plugin</artifactId>
-            <version>2.3</version>
-            <configuration>
-              <failOnMissingWebXml>false</failOnMissingWebXml>
-              <outputDirectory>target</outputDirectory>
-              <warName>ROOT</warName>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-
-    <profile>
-      <id>dev</id>
-      <properties>
-        <flyway.url>jdbc:postgresql://casa/as10</flyway.url>
-        <flyway.user>as10</flyway.user>
-        <flyway.password>as10</flyway.password>
-        <!-- flyway.schemas>BR_ADM</flyway.schemas -->
-      </properties>
-    </profile>
-  </profiles>
-
 
   <repositories>
     <repository>
@@ -209,7 +139,7 @@
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-      <url>https://raw.github.com/osandum/mvn-repo/releases</url>
+      <url>https://raw.githubusercontent.com/osandum/mvn-repo/releases</url>
     </repository>
     <repository>
       <id>osandum-github-snapshot</id>
@@ -221,7 +151,7 @@
         <enabled>true</enabled>
         <updatePolicy>always</updatePolicy>
       </snapshots>
-      <url>https://raw.github.com/osandum/mvn-repo/snapshots</url>
+      <url>https://raw.githubusercontent.com/osandum/mvn-repo/snapshots</url>
     </repository>
   </repositories>
 

@@ -17,17 +17,13 @@
     <description>
       Schema definitions for documents used in REST API
 
-      Java stub generation with JAXB2 plugin.
+      Java classes are generated from the schema with XJC.
     </description>
-
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
 
     <pluginRepositories>
         <pluginRepository>
             <id>synergian-repo</id>
-            <url>https://raw.github.com/synergian/wagon-git/releases</url>
+            <url>https://raw.githubusercontent.com/synergian/wagon-git/releases</url>
         </pluginRepository>
     </pluginRepositories>
 
@@ -45,17 +41,10 @@
                     </execution>
                 </executions>
             </plugin>
-
         </plugins>
 
         <extensions>
-            <!-- enable scp://sandum.net/.../snapshot -->
-            <extension>
-                <groupId>org.apache.maven.wagon</groupId>
-                <artifactId>wagon-ssh-external</artifactId>
-                <version>3.0.0</version>
-            </extension>
-
+            <!-- mvn deploy to the git: repositories in the parent pom -->
             <extension>
                 <groupId>ar.com.synergian</groupId>
                 <artifactId>wagon-git</artifactId>
@@ -71,15 +60,15 @@
         </dependency>
 
         <dependency>
-            <groupId>org.jvnet.jaxb</groupId>
-            <artifactId>jaxb-maven-plugin</artifactId>
-            <version>4.0.16</version>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>4.0.10</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.1</version>
+            <version>${version.junit}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

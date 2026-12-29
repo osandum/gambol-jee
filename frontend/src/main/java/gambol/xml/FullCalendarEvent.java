@@ -11,7 +11,7 @@ import net.sandum.xml.XmlLocalDateTimeAdapter;
 
 /**
  * Specialized value object used to deserialize events in a JSON-format
- * directly compatible with http://arshaw.com/fullcalendar/
+ * directly compatible with https://fullcalendar.io/ (version 2)
  *
  * @author osa
  */
@@ -29,20 +29,6 @@ public class FullCalendarEvent {
     private LocalDateTime end;
 
     private URI url;
-
-    /*
-    Boolean allDay;
-    String className;
-
-    Boolean editable;
-    Boolean startEditable;
-    Boolean durationEditable;
-
-    String color;
-    String backgroundColor;
-    String borderColor;
-    String textColor;
-    */
 
   public String getId() {
     return id;

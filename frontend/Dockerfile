@@ -13,6 +13,4 @@ ENV POSTGRES_DATABASE=as10
 ENV POSTGRES_USERNAME=as10
 ENV POSTGRES_PASSWORD=as10
 
-ENV _JAVA_OPTIONS=-Dfile.encoding=UTF-8
-
 ADD target/gambol.war /opt/jboss/wildfly/standalone/deployments/gambol.war

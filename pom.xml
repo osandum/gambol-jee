@@ -16,7 +16,6 @@
     Multi-module parent project for Gambol
   </description>
 
-
   <organization>
     <name>Sandum.Net</name>
     <url>http://sandum.net/</url>
@@ -40,14 +39,10 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <maven.compiler.release>21</maven.compiler.release>
-    <maven.min.version>3.9.0</maven.min.version>
 
-    <version.junit>4.13.1</version.junit>
+    <version.junit>4.13.2</version.junit>
+    <version.slf4j>1.7.36</version.slf4j>
   </properties>
-
-  <prerequisites>
-    <maven>${maven.min.version}</maven>
-  </prerequisites>
 
   <modules>
     <module>xml</module>
@@ -58,11 +53,15 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>org.jboss.arquillian</groupId>
-        <artifactId>arquillian-bom</artifactId>
-        <version>1.6.0.Final</version>
-        <scope>import</scope>
-        <type>pom</type>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${version.slf4j}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.22.0</version>
       </dependency>
 
       <!-- not in jakarta.jakartaee-api since EE 11, but WildFly provides it -->
@@ -80,5 +79,32 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>3.9.0</version>
+                </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>${maven.compiler.release}</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>

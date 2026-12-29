@@ -93,8 +93,6 @@ public abstract class FixtureEventEntity implements Serializable {
     }
 
 
-    // .......
-
     @Override
     public String toString() {
         FixtureSideEntity fs = getFixture().getSide(side);
