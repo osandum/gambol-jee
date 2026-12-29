@@ -66,13 +66,17 @@ public class FixtureResource {
     public Gamesheet getGamesheet(@Context UriInfo uriInfo) {
 
         LOG.info("... now load fixture[{}]", fixture);
-//        FixtureEntity f = gambol.getFixtureById(fixture);
         if (fixture == null)
             throw new WebApplicationException("Not found", Response.Status.NOT_FOUND);
 
-        LOG.info("# fixture loaded: {}", fixture);
+        // Reload: the entity we were given is detached, so its players and events can't be lazily loaded
+        FixtureEntity f = gambol.getFixtureById(fixture.getId());
+        if (f == null)
+            throw new WebApplicationException("Not found", Response.Status.NOT_FOUND);
 
-        return entity2gamesheet(fixture, uriInfo);
+        LOG.info("# fixture loaded: {}", f);
+
+        return entity2gamesheet(f, uriInfo);
     }
 
     public static Gamesheet entity2gamesheet(FixtureEntity f, UriInfo uriInfo) {
@@ -147,6 +151,11 @@ public class FixtureResource {
         String seasonRef = season.getId();
         model.setSeason(seasonRef);
         model.setSchedule(entity.getStatus());
+
+        // No date yet, so there is no by-date address to link to
+        if (entity.getStartTime() == null)
+            return model;
+
 //      model.setMatchDetails(uriInfo.getBaseUriBuilder().path(FixtureResource.class).build(entity.getId()));
         
         Calendar c = Calendar.getInstance(CPH);

@@ -12,12 +12,12 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.TimeZone;
-//import javax.ejb.Stateful;
-import javax.ejb.Stateless;
+import javax.enterprise.context.RequestScoped;
 import javax.enterprise.inject.Instance;
 import javax.inject.Inject;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.transaction.Transactional;
 import javax.ws.rs.*;
 import javax.ws.rs.container.ResourceContext;
 import javax.ws.rs.core.Context;
@@ -30,7 +30,8 @@ import org.slf4j.LoggerFactory;
 /**
  * @author osa
  */
-@Stateless
+@RequestScoped   // not @Stateless: pooled instances keep the @PathParam fields of an earlier request
+@Transactional
 @Path("{seasonId: [0-9]{4}}/{slug}")
 public class TournamentResource {
 
