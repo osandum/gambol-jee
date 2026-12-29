@@ -18,6 +18,7 @@ import gambol.xml.Roster;
 import gambol.xml.Side;
 import gambol.xml.TeamDef;
 import gambol.xml.Tournament;
+import java.net.URI;
 import java.util.Calendar;
 import java.util.TimeZone;
 import jakarta.ejb.EJB;
@@ -146,10 +147,18 @@ public class FixtureResource {
         String seasonRef = season.getId();
         model.setSeason(seasonRef);
         model.setSchedule(entity.getStatus());
+        model.setMatchDetails(addressOf(entity, uriInfo));
 
+        return model;
+    }
+
+    /**
+     * The by-date address of the fixture's game sheet, or null if it has none.
+     */
+    public static URI addressOf(FixtureEntity entity, UriInfo uriInfo) {
         // No date yet, so there is no by-date address to link to
         if (entity.getStartTime() == null)
-            return model;
+            return null;
 
         
         Calendar c = Calendar.getInstance(CPH);
@@ -161,14 +170,13 @@ public class FixtureResource {
 
         // Older teams may have an empty club ref. No by-date address matches those either
         if (home.isEmpty() || away.isEmpty())
-            return model;
+            return null;
 
-        model.setMatchDetails(uriInfo.getBaseUriBuilder()
+        TournamentEntity tournament = entity.getTournament();
+        return uriInfo.getBaseUriBuilder()
                 .path(TournamentResource.class)
                 .path(TournamentResource.class, "getFixtureByDate")
-                .build(season.getId(), tournament.getSlug(), mm, dd, home, away));
-
-        return model;
+                .build(tournament.getSeason().getId(), tournament.getSlug(), mm, dd, home, away);
     }
 
     public static Side entity2domain(FixtureSideRole role, FixtureSideEntity entity) {

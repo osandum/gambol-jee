@@ -44,7 +44,7 @@ public class SourcesResource {
         TournamentEntity t = gambol.putTournamentSrc(tt);
 
         // Construct resource URL:
-        URI scheduleUri = uriInfo.getBaseUriBuilder().path("tournament/{seasonId}/{tournamentSlug}").build(t.getSeason().getId(), t.getSlug());
+        URI scheduleUri = addressOf(t);
 
         LOG.debug("schedule: {}", scheduleUri);
         
@@ -72,7 +72,9 @@ public class SourcesResource {
 
         // Construct resource URL:
         TournamentEntity t = f.getTournament();
-        URI sheetUri = uriInfo.getBaseUriBuilder().path("fixture/{fixtureId}").build(f.getId());
+        URI sheetUri = FixtureResource.addressOf(f, uriInfo);
+        if (sheetUri == null)
+            sheetUri = addressOf(t);
 
         LOG.debug("{} {} gamesheet: {}", gg.getSourceRef(), tt.getSeason(), sheetUri);
         
@@ -80,5 +82,9 @@ public class SourcesResource {
                 .created(sheetUri)
                 .entity("Upload complete. See: " + sheetUri + "\n")
                 .build();
+    }
+
+    private URI addressOf(TournamentEntity t) {
+        return uriInfo.getBaseUriBuilder().path(TournamentResource.class).build(t.getSeason().getId(), t.getSlug());
     }
 }
